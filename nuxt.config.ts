@@ -1,5 +1,93 @@
+import tailwindcss from "@tailwindcss/vite"
+
+const isDev = process.env.NODE_ENV === "development"
+
+const csp = [
+  "default-src 'self'",
+  // 'unsafe-inline' is required by @nuxtjs/color-mode (theme flash prevention script)
+  // and by Nuxt itself for its inline runtime config/payload scripts and style injection.
+  // 'unsafe-eval' is required by Vite/Vue in development mode only.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  // data: for base64 images; blob: for OG image generation
+  "img-src 'self' data: blob:",
+  "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  // Disallow embedding this site in any iframe (clickjacking protection)
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ")
+
+/**
+ * NUXT_PUBLIC_SITE_URL is inlined at build time wherever `process.env.NUXT_PUBLIC_SITE_URL`
+ * appears (app/data/metadata.ts), so the same plain module works in browser, SSR and Nitro
+ * server code. When unset it is replaced with `undefined`, so the `??` fallback in metadata.ts
+ * applies.
+ */
+const siteUrlDefine = {
+  "process.env.NUXT_PUBLIC_SITE_URL":
+    JSON.stringify(process.env.NUXT_PUBLIC_SITE_URL) ?? "undefined",
+}
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2025-07-15',
-  devtools: { enabled: true }
+  compatibilityDate: "2025-07-15",
+  // Nuxt DevTools renders inside an iframe, which the `frame-ancestors 'none'` CSP below
+  // blocks; enable it locally if you need it.
+  devtools: { enabled: false },
+
+  modules: ["@nuxtjs/color-mode", "@nuxt/fonts", "@nuxt/eslint"],
+
+  css: ["@/assets/css/fonts.css", "@/assets/css/main.css"],
+
+  // Light/dark mode: follows the system preference by default, toggles a bare `dark`/`light`
+  // class on <html> (used by the `dark:` Tailwind variant), and persists the visitor's choice.
+  colorMode: {
+    classSuffix: "",
+    preference: "system",
+    fallback: "light",
+    storageKey: "theme",
+  },
+
+  // Gabarito from Google Fonts, self-hosted at build time (no runtime requests to Google). `global` injects the @font-face rules even though the font is only
+  // referenced through the --font-gabarito CSS variable (see app/assets/css/fonts.css).
+  fonts: {
+    families: [{ name: "Gabarito", provider: "google", weights: ["400 900"], global: true }],
+  },
+
+  vite: {
+    plugins: [tailwindcss()],
+    define: siteUrlDefine,
+  },
+
+  nitro: {
+    replace: siteUrlDefine,
+  },
+
+  typescript: {
+    tsConfig: {
+      // Nuxt enables `noUncheckedIndexedAccess` by default; app/lib/* indexes arrays and
+      // regex matches whose shape it has already checked, so keep standard strictness.
+      compilerOptions: { noUncheckedIndexedAccess: false },
+      // Nuxt only covers tests/nuxt/** out of the box; the unit tests in tests/** (and the
+      // Vitest setup file they run with) need the app context too, for the "@/..." alias.
+      include: ["../tests/**/*", "../vitest.setup.ts"],
+    },
+    // Vitest's config runs in Node, like nuxt.config.ts.
+    nodeTsConfig: {
+      include: ["../vitest.config.mts"],
+    },
+  },
+
+  routeRules: {
+    "/**": {
+      headers: {
+        "Content-Security-Policy": csp,
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+      },
+    },
+  },
 })
