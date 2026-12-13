@@ -12,9 +12,10 @@ export default withNuxt(
     ignores: [".nuxt/**", ".output/**", "dist/**", "node_modules/**", "public/**", "coverage/**"],
   },
   {
-    // Treat "@/..." alias imports as internal, so they're grouped after external packages.
+    // Treat "@/..." alias and "~icons/..." icon imports as internal, so they're grouped after
+    // external packages.
     settings: {
-      "import-x/internal-regex": "^@/",
+      "import-x/internal-regex": "^(@|~icons)/",
     },
     rules: {
       "import/order": [
