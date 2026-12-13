@@ -36,9 +36,26 @@ export default defineNuxtConfig({
   // blocks; enable it locally if you need it.
   devtools: { enabled: false },
 
-  modules: ["@nuxtjs/color-mode", "@nuxt/fonts", "@nuxt/eslint"],
+  modules: [
+    "@nuxtjs/color-mode",
+    "@nuxt/fonts",
+    "@nuxt/eslint",
+    // Icons are imported as components from `~icons/<collection>/<icon>` and compiled to inline
+    // SVG at build time, from the locally installed @iconify-json/* collections (no runtime
+    // requests). `scale: 1` renders them at 1em, the same size as the surrounding text.
+    ["unplugin-icons/nuxt", { scale: 1, compiler: "vue3" }],
+    "@vercel/analytics/nuxt",
+    "@vercel/speed-insights/nuxt",
+  ],
 
   css: ["@/assets/css/fonts.css", "@/assets/css/main.css"],
+
+  app: {
+    // The app mounts into a wrapper <div> inside the full-height flex <body>; make that wrapper
+    // a flex column that fills the body too, so the <main> between the header and footer can
+    // grow and keep the footer at the bottom of short pages.
+    rootAttrs: { class: "grow flex flex-col" },
+  },
 
   // Light/dark mode: follows the system preference by default, toggles a bare `dark`/`light`
   // class on <html> (used by the `dark:` Tailwind variant), and persists the visitor's choice.
@@ -49,8 +66,9 @@ export default defineNuxtConfig({
     storageKey: "theme",
   },
 
-  // Gabarito from Google Fonts, self-hosted at build time (no runtime requests to Google). `global` injects the @font-face rules even though the font is only
-  // referenced through the --font-gabarito CSS variable (see app/assets/css/fonts.css).
+  // Gabarito from Google Fonts, self-hosted at build time (no runtime requests to Google).
+  // `global` injects the @font-face rules even though the font is only referenced through
+  // the --font-gabarito CSS variable (see app/assets/css/fonts.css).
   fonts: {
     families: [{ name: "Gabarito", provider: "google", weights: ["400 900"], global: true }],
   },
@@ -68,7 +86,11 @@ export default defineNuxtConfig({
     tsConfig: {
       // Nuxt enables `noUncheckedIndexedAccess` by default; app/lib/* indexes arrays and
       // regex matches whose shape it has already checked, so keep standard strictness.
-      compilerOptions: { noUncheckedIndexedAccess: false },
+      compilerOptions: {
+        noUncheckedIndexedAccess: false,
+        // Types for the `~icons/<collection>/<icon>` component imports.
+        types: ["unplugin-icons/types/vue"],
+      },
       // Nuxt only covers tests/nuxt/** out of the box; the unit tests in tests/** (and the
       // Vitest setup file they run with) need the app context too, for the "@/..." alias.
       include: ["../tests/**/*", "../vitest.setup.ts"],

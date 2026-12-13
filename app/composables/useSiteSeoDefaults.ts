@@ -11,9 +11,9 @@ export function useSiteSeoDefaults() {
     : undefined
 
   useHead({
+    // `data-theme` (the accent color) is managed by `useAccentThemeSetup()`.
     htmlAttrs: {
       lang: "en",
-      "data-theme": siteMetadata.theme,
     },
     bodyAttrs: {
       class: "antialiased flex flex-col min-h-screen transition-colors overscroll-none",

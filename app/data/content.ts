@@ -1,12 +1,32 @@
+import FaDribbble from "~icons/fa-brands/dribbble"
+import FaGithub from "~icons/fa-brands/github"
+import FaGoodreads from "~icons/fa-brands/goodreads"
+import FaInstagram from "~icons/fa-brands/instagram"
+import FaLinkedin from "~icons/fa-brands/linkedin"
+import FaReddit from "~icons/fa-brands/reddit"
+import FaStackOverflow from "~icons/fa-brands/stack-overflow"
+import FaYoutube from "~icons/fa-brands/youtube"
+import FaBook from "~icons/fa-solid/book"
+import FaBuilding from "~icons/fa-solid/building"
+import FaEnvelope from "~icons/fa-solid/envelope"
+import FaGamepad from "~icons/fa-solid/gamepad"
+import FaLanguage from "~icons/fa-solid/language"
+import FaMapMarkerAlt from "~icons/fa-solid/map-marker-alt"
+import FaSkiing from "~icons/fa-solid/skiing"
+import FaTools from "~icons/fa-solid/tools"
+import FaUniversity from "~icons/fa-solid/university"
+import FaBluesky from "~icons/fa6-brands/bluesky"
+import FaXTwitter from "~icons/fa6-brands/x-twitter"
 import type { SocialPlatform } from "@/lib/types"
+import type { Component } from "vue"
 
 /**
- * An Iconify icon name in `collection:icon` form (e.g. "fa-solid:book"), rendered with
- * `<Icon :name="..." />` from `@nuxt/icon`. Browse every available icon at https://icones.js.org.
- * The defaults below use Font Awesome 5 (`fa-solid`, `fa-brands`) and Font Awesome 6
- * (`fa6-brands`) icons.
+ * An icon component, imported from `~icons/<collection>/<icon>` (e.g. `~icons/fa-solid/book`).
+ * Any Iconify icon works once its `@iconify-json/<collection>` package is installed; browse
+ * them all at https://icones.js.org. The defaults below use Font Awesome 5 (`fa-solid`,
+ * `fa-brands`) and Font Awesome 6 (`fa6-brands`) icons.
  */
-export type IconName = string
+export type IconType = Component
 
 /**
  * Configuration for the home page intro section
@@ -46,13 +66,13 @@ export const homeIntroConfig = {
   /**
    * Additional custom facts to display below the predefined ones.
    * Add any extra facts you want to display with their icons.
-   * You must use an Iconify icon name (see `IconName` above) and provide its label.
+   * You must use an icon component (see `IconType` above) and provide its label.
    */
   additionalFacts: [
-    { icon: "fa-solid:book", label: "Book Reviewer" },
-    { icon: "fa-solid:gamepad", label: "Sci-fi Fan" },
-    { icon: "fa-solid:skiing", label: "Skiing Enthusiast" },
-  ] as Array<{ icon: IconName; label: string }>,
+    { icon: FaBook, label: "Book Reviewer" },
+    { icon: FaGamepad, label: "Sci-fi Fan" },
+    { icon: FaSkiing, label: "Skiing Enthusiast" },
+  ] as Array<{ icon: IconType; label: string }>,
 
   /**
    * Number of work items to show in the preview sections on the home page.
@@ -146,28 +166,28 @@ export const footerConfig = {
  * Internal mapping of predefined fact categories to their icons
  * This is used internally by the HomeContent component - users don't need to modify this
  */
-export const factIconMap: Record<keyof typeof homeIntroConfig.facts, IconName> = {
-  company: "fa-solid:building",
-  education: "fa-solid:university",
-  location: "fa-solid:map-marker-alt",
-  languages: "fa-solid:language",
-  role: "fa-solid:tools",
+export const factIconMap: Record<keyof typeof homeIntroConfig.facts, IconType> = {
+  company: FaBuilding,
+  education: FaUniversity,
+  location: FaMapMarkerAlt,
+  languages: FaLanguage,
+  role: FaTools,
 }
 
 /**
  * Internal mapping of social platforms to their icons and labels
- * This is used internally by the Footer component - users don't need to modify this
+ * This is used internally by the AppFooter component - users don't need to modify this
  */
-export const socialIconMap: Record<SocialPlatform, { icon: IconName; label: string }> = {
-  github: { icon: "fa-brands:github", label: "GitHub" },
-  linkedin: { icon: "fa-brands:linkedin", label: "LinkedIn" },
-  goodreads: { icon: "fa-brands:goodreads", label: "GoodReads" },
-  instagram: { icon: "fa-brands:instagram", label: "Instagram" },
-  twitter: { icon: "fa6-brands:x-twitter", label: "X" },
-  reddit: { icon: "fa-brands:reddit", label: "Reddit" },
-  dribbble: { icon: "fa-brands:dribbble", label: "Dribbble" },
-  youtube: { icon: "fa-brands:youtube", label: "YouTube" },
-  bluesky: { icon: "fa6-brands:bluesky", label: "Bluesky" },
-  stackoverflow: { icon: "fa-brands:stack-overflow", label: "Stack Overflow" },
-  email: { icon: "fa-solid:envelope", label: "Email" },
+export const socialIconMap: Record<SocialPlatform, { icon: IconType; label: string }> = {
+  github: { icon: FaGithub, label: "GitHub" },
+  linkedin: { icon: FaLinkedin, label: "LinkedIn" },
+  goodreads: { icon: FaGoodreads, label: "GoodReads" },
+  instagram: { icon: FaInstagram, label: "Instagram" },
+  twitter: { icon: FaXTwitter, label: "X" },
+  reddit: { icon: FaReddit, label: "Reddit" },
+  dribbble: { icon: FaDribbble, label: "Dribbble" },
+  youtube: { icon: FaYoutube, label: "YouTube" },
+  bluesky: { icon: FaBluesky, label: "Bluesky" },
+  stackoverflow: { icon: FaStackOverflow, label: "Stack Overflow" },
+  email: { icon: FaEnvelope, label: "Email" },
 }
