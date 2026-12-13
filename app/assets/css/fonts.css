@@ -1,0 +1,6 @@
+/* Font family used for headings and body text (read by `body` in main.css).
+   The Gabarito @font-face rules themselves are self-hosted by @nuxt/fonts
+   (see `fonts.families` in nuxt.config.ts). */
+:root {
+  --font-gabarito: "Gabarito";
+}

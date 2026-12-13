@@ -1,0 +1,67 @@
+import { siteMetadata } from "@/data/metadata"
+
+/**
+ * Applies the site-wide <head> defaults (SEO, social sharing, viewport and icons). Everything
+ * is derived from `siteMetadata` (app/data/metadata.ts); pages override title, description,
+ * canonical and Open Graph fields with their own `useSeoMeta`/`useHead` calls.
+ */
+export function useSiteSeoDefaults() {
+  const ogImage = siteMetadata.ogImage
+    ? new URL(siteMetadata.ogImage, siteMetadata.siteUrl).toString()
+    : undefined
+
+  useHead({
+    htmlAttrs: {
+      lang: "en",
+      "data-theme": siteMetadata.theme,
+    },
+    bodyAttrs: {
+      class: "antialiased flex flex-col min-h-screen transition-colors overscroll-none",
+    },
+    meta: [
+      {
+        name: "viewport",
+        content: "width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes",
+      },
+      { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#fafafa" },
+      { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#000000" },
+      {
+        name: "googlebot",
+        content: "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      },
+      { name: "keywords", content: siteMetadata.keywords.join(",") },
+      { name: "category", content: "technology" },
+    ],
+    link: [
+      { rel: "icon", href: "/icons/favicon.ico" },
+      { rel: "shortcut icon", href: "/icons/favicon.ico" },
+      { rel: "apple-touch-icon", href: "/icons/favicon.ico" },
+      { rel: "author", href: siteMetadata.author.url },
+      { rel: "canonical", href: siteMetadata.siteUrl, key: "canonical" },
+      { rel: "alternate", type: "application/rss+xml", href: `${siteMetadata.siteUrl}/rss.xml` },
+    ],
+  })
+
+  useSeoMeta({
+    title: siteMetadata.title,
+    description: siteMetadata.description,
+    author: siteMetadata.author.name,
+    creator: siteMetadata.author.name,
+    publisher: siteMetadata.author.name,
+    robots: "index, follow",
+    ogType: "website",
+    ogLocale: "en_US",
+    ogTitle: siteMetadata.title,
+    ogDescription: siteMetadata.description,
+    ogUrl: siteMetadata.siteUrl,
+    ogSiteName: siteMetadata.title,
+    ...(ogImage && {
+      ogImage: { url: ogImage, width: 1200, height: 630, alt: siteMetadata.title },
+    }),
+    twitterCard: "summary_large_image",
+    twitterTitle: siteMetadata.title,
+    twitterDescription: siteMetadata.description,
+    twitterCreator: siteMetadata.social.twitter,
+    ...(ogImage && { twitterImage: ogImage }),
+  })
+}

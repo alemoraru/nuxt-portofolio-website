@@ -1,17 +1,61 @@
 {
   "name": "nuxt-portofolio-website",
+  "version": "0.1.0",
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "nuxt build",
     "dev": "nuxt dev",
+    "prebuild": "find public -name .DS_Store -delete",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs",
+    "restart-prod": "nuxt build && node .output/server/index.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "nuxt:prepare": "nuxt prepare",
+    "postinstall": "nuxt prepare",
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
+    "lint": "eslint --fix .",
+    "lint:check": "eslint . --max-warnings=0",
+    "lint:write": "eslint --fix . && prettier --write .",
+    "format-lint": "prettier --write . && eslint --fix .",
+    "types:check": "nuxt typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
+    "prepare": "husky"
   },
   "dependencies": {
-    "nuxt": "^4.7.1",
-    "vue": "^3.5.46",
-    "vue-router": "^5.5.3"
+    "@nuxt/fonts": "1.2.2",
+    "@nuxtjs/color-mode": "4.2.0",
+    "clsx": "2.1.1",
+    "highlight.js": "11.12.0",
+    "nuxt": "4.7.1",
+    "tailwind-merge": "3.7.3",
+    "vue": "3.5.47",
+    "vue-router": "5.7.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "1.17.0",
+    "@tailwindcss/typography": "0.5.20",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "husky": "9.1.7",
+    "jsdom": "31.2.0",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.4.1"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,vue}": "eslint --max-warnings=0",
+    "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,vue,json,css,md,yml,yaml}": "prettier --check"
   }
 }
