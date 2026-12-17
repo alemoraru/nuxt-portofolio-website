@@ -57,9 +57,16 @@ export default withNuxt(
     },
   },
   {
-    // package.json lives outside app/, which is all the "@/" alias maps to, so importing it is
-    // a legitimate relative import; so is the generated Nuxt ESLint config imported above.
-    files: ["app/lib/constants.ts", "eslint.config.mjs"],
+    // The "@/" alias only maps to app/, so relative imports are the way across that boundary:
+    // package.json from inside app/, and app/ code (or the generated Nuxt ESLint config) from
+    // the build-time config and local modules at the project root.
+    files: [
+      "app/lib/constants.ts",
+      "eslint.config.mjs",
+      "nuxt.config.ts",
+      "content.config.ts",
+      "modules/**",
+    ],
     rules: {
       "no-restricted-imports": "off",
     },

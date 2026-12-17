@@ -1,0 +1,63 @@
+---
+company: CodeNest
+title: Software Engineer Intern
+start: Mar 2021
+end: Sep 2021
+description: Building Java applications and learning about cloud technologies.
+locations:
+  - Vienna
+  - Austria
+logoUrl: /work/square-dashed-mouse-pointer.svg
+techStack:
+  - Java
+  - Spring Boot
+  - MySQL
+  - Git
+  - Docker
+  - GitLab
+---
+
+## Roles
+
+::work-timeline
+:::work-timeline-item{title="Software Engineering Intern" duration="03/2021 - 09/2021" location="Vienna, Austria"}
+- Contributed to backend development using **Java** and **Spring Boot**.
+- Assisted in writing unit and integration tests for API endpoints.
+- Worked with the DevOps team to containerize microservices using **Docker**.
+- Participated in code reviews and sprint planning meetings.
+- Fixed bugs from the production backlog, learning to trace issues through logs, database queries, and service boundaries.
+- Documented API endpoints and onboarding steps, making it easier for new teammates to get started.
+- Learned how to work in an Agile team by pairing with senior engineers and presenting progress in weekly demos.
+:::
+::
+
+## Key Projects
+
+- **Customer Profile Service**: Helped build a microservice responsible for managing customer profiles.
+- **Database Migration Utility**: Contributed to a CLI tool that migrated legacy data into a new schema.
+- **Account Security Features**: Implemented account locking after repeated failed logins, including tests and clear error responses for client applications.
+- **Local Dev Environment**: Helped create a **Docker Compose** setup that let new developers run the whole stack on their machine in minutes.
+
+## Skills Developed
+
+- Java backend development
+- REST API design
+- Basic Docker usage and scripting
+- Writing unit and integration tests with JUnit
+- Working with relational databases and SQL migrations
+- Collaborating through code reviews and Agile ceremonies
+
+## Tools Used
+
+- IntelliJ IDEA
+- Postman
+- GitLab CI
+- DBeaver
+- Docker Desktop
+- Confluence
+
+## Personal Highlight
+
+Delivering my first production-ready feature (account locking logic) within the first 2 months!
+
+The feature went through design, implementation, testing, code review, and deployment, which gave me an early end-to-end view of how software reaches users. By the end of the internship I was trusted with tickets from the regular sprint backlog and received an offer to continue with the team.

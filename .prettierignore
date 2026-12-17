@@ -8,4 +8,5 @@ docs/**
 .nuxt/**
 .output/**
 coverage/**
-**/*.mdx
+.data/**
+content/**

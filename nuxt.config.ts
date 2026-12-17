@@ -1,4 +1,5 @@
 import tailwindcss from "@tailwindcss/vite"
+import { markdownRehypePlugins } from "./app/lib/markdown-plugins"
 
 const isDev = process.env.NODE_ENV === "development"
 
@@ -46,7 +47,34 @@ export default defineNuxtConfig({
     ["unplugin-icons/nuxt", { scale: 1, compiler: "vue3" }],
     "@vercel/analytics/nuxt",
     "@vercel/speed-insights/nuxt",
+    "@nuxt/content",
   ],
+
+  // Blog posts, projects and work items: Markdown files in content/, with the collections
+  // defined in content.config.ts. They're queried only on the server (see server/api/), so the
+  // browser never needs the content database.
+  content: {
+    build: {
+      markdown: {
+        // Titles and descriptions always come from the frontmatter, never from the first
+        // heading or paragraph, so a missing field is reported instead of silently filled in.
+        contentHeading: false,
+        // Code is highlighted by highlight.js (see markdownRehypePlugins) instead of Shiki.
+        highlight: false,
+        rehypePlugins: markdownRehypePlugins,
+      },
+    },
+    // Headings get their "#" anchor links from rehype-autolink-headings (see
+    // markdownRehypePlugins), so the renderer doesn't wrap them in links of its own.
+    renderer: {
+      anchorLinks: false,
+    },
+    experimental: {
+      // Use Node's built-in SQLite (node:sqlite) for the build-time content database, so no
+      // native SQLite package has to be compiled on install.
+      sqliteConnector: "native",
+    },
+  },
 
   css: ["@/assets/css/fonts.css", "@/assets/css/main.css"],
 
@@ -80,6 +108,15 @@ export default defineNuxtConfig({
 
   nitro: {
     replace: siteUrlDefine,
+    typescript: {
+      tsConfig: {
+        compilerOptions: {
+          // Server routes share app/lib/* with the browser code, whose browser-only helpers
+          // (e.g. `prefersReducedMotion`) check for `window` before using it.
+          lib: ["esnext", "dom"],
+        },
+      },
+    },
   },
 
   typescript: {
@@ -95,9 +132,13 @@ export default defineNuxtConfig({
       // Vitest setup file they run with) need the app context too, for the "@/..." alias.
       include: ["../tests/**/*", "../vitest.setup.ts"],
     },
-    // Vitest's config runs in Node, like nuxt.config.ts.
+    // Vitest's config runs in Node, like nuxt.config.ts. Local modules (modules/*) also run
+    // there, and reuse app/lib/* through the "@/..." alias.
     nodeTsConfig: {
       include: ["../vitest.config.mts"],
+      compilerOptions: {
+        paths: { "@/*": ["../app/*"] },
+      },
     },
   },
 
