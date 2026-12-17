@@ -1,0 +1,79 @@
+---
+company: Small Boss Corp
+title: Software Engineer
+start: Sep 2021
+end: Jun 2023
+description: Assisted in developing web applications using PHP and MySQL.
+locations:
+  - Remote
+  - San Francisco (Hybrid)
+logoUrl: /work/shuffle.svg
+techStack:
+  - React
+  - TypeScript
+  - TailwindCSS
+  - Node.js
+  - PostgreSQL
+  - Azure
+---
+
+## Roles
+
+::work-timeline
+:::work-timeline-item{title="Software Engineer" duration="05/2023 - 06/2023" location="Remote"}
+- Leading a team of developers to build scalable web applications.
+- Implementing best practices in code quality and performance optimization.
+- Mentoring junior developers and conducting code reviews.
+- Coordinating releases and priorities with product and design to keep delivery predictable.
+:::
+:::work-timeline-item{title="Junior Software Engineer" duration="11/2022 - 05/2023" location="San Francisco, CA"}
+- Developed and maintained web applications using **React** and **TypeScript**.
+- Collaborated with cross-functional teams to design and implement new features.
+- Optimized rendering and data fetching, which noticeably improved perceived performance on key pages.
+- Wrote component and integration tests with **Jest** and **React Testing Library**.
+:::
+
+:::work-timeline-item{title="Intern" duration="06/2022 - 10/2022" location="Remote"}
+- Assisted in development of web applications.
+- Participated in code reviews and Agile ceremonies.
+- Took ownership of small features, from implementation to release, with guidance from a mentor.
+:::
+
+:::work-timeline-item{title="Intern" duration="09/2021 - 03/2022" location="Remote"}
+- Assisted in development of web applications, more specifically on node.js and PostgreSQL.
+- Participated in code reviews and Agile ceremonies.
+- Wrote SQL queries and small API endpoints, and learned how to read and debug production logs.
+:::
+
+::
+
+## Key Projects
+
+- **Product Launch Site**: Designed and developed landing pages for product launch using Next.js.
+- **Inventory Management Dashboard**: Improved dashboard performance by 45%.
+- **Customer Onboarding Flow**: Redesigned the signup and onboarding experience of the first SaaS product, simplifying steps and reducing drop-off.
+- **Shared UI Components**: Built a small library of reusable **React** components with **TailwindCSS** that sped up feature development across the team.
+
+## Skills Developed
+
+- Frontend architecture
+- API integration
+- DevOps basics (Azure pipelines)
+- Writing automated tests
+- Mentoring and code review practices
+- Working from internship to team lead responsibilities
+
+## Tools Used
+
+- Jira
+- Figma
+- GitHub Actions
+- Postman
+- Azure DevOps
+- Notion
+
+## Personal Highlight
+
+Shipping the company's first SaaS product within 5 months!
+
+Starting as an intern and ending as a team lead, I got to see the product grow from first sketches to paying customers. The launch also taught me how much of shipping well comes down to clear priorities, small iterations, and honest communication.

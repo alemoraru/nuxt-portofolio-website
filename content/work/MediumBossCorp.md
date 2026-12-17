@@ -1,0 +1,73 @@
+---
+company: Big Brain Technologies
+title: Software Engineer
+start: Jul 2023
+end: Aug 2024
+description: Worked on the core platform, optimizing React apps and APIs.
+locations:
+  - Remote
+  - New York City
+logoUrl: /work/brain-circuit.svg
+techStack:
+  - NextJS
+  - TypeScript
+  - TailwindCSS
+  - Node.js
+  - AWS
+  - Python
+---
+
+## Roles
+
+::work-timeline
+:::work-timeline-item{title="Senior Software Engineer" duration="01/2024 - 08/2024" location="Remote"}
+- Architecting and leading development of AI-powered dashboards with **Next.js** and **AWS**.
+- Collaborating directly with the CTO to design scalable system infrastructures.
+- Introducing automated testing strategies using **Playwright** and **Jest**.
+- Defined architecture decision records and review processes so design choices stayed documented and consistent across teams.
+- Improved dashboard load times with caching, code splitting, and incremental static regeneration in **Next.js**.
+- Mentored two engineers and led weekly knowledge-sharing sessions on cloud architecture and testing.
+:::
+
+:::work-timeline-item{title="Software Engineer" duration="07/2023 - 12/2023" location="New York, NY"}
+- Developed backend services in **Node.js** and **Python** for real-time analytics systems.
+- Migrated legacy applications to **serverless** architectures on **AWS Lambda**.
+- Participated in technical interviews and mentorship programs.
+- Built event-driven data pipelines with **S3**, **Lambda**, and **DynamoDB** to process analytics events in near real time.
+- Added logging, metrics, and alerts so on-call engineers could find and fix issues quickly.
+:::
+
+::
+
+## Key Projects
+
+- **SmartOps Platform**: Led frontend architecture of a multi-tenant SaaS platform for operations automation.
+- **DataSync Pipeline**: Designed a serverless data processing pipeline, reducing data ingestion time by 60%.
+- **Internal DevTools**: Built internal tools that reduced deployment times by 40%.
+- **Legacy Migration Program**: Planned and executed the migration of several legacy services to **AWS Lambda**, lowering infrastructure costs and removing most manual operations work.
+- **Testing Framework**: Established end-to-end testing with **Playwright**, covering critical user flows and catching regressions before every release.
+
+## Skills Developed
+
+- Distributed systems design
+- AWS serverless architecture (Lambda, S3, DynamoDB)
+- Automated testing & CI/CD workflows
+- Infrastructure as code
+- Technical leadership and mentoring
+- Observability and incident response
+
+## Tools Used
+
+- AWS Amplify
+- Terraform
+- GitHub Actions
+- Slack API integrations
+- Datadog
+- Jest and Playwright
+- Notion
+
+## Personal Highlight
+
+Leading a team to deliver a production-ready AI dashboard MVP in under 3 months.
+
+The project required aligning product, design, and engineering around a tight scope, and I focused on shipping the smallest valuable version first. The MVP launched on schedule, onboarded its first customers shortly after, and shaped the roadmap that followed.

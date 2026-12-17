@@ -193,7 +193,7 @@ body {
   background: hsl(215 27.9% 10.9%);
 }
 
-/* Heading anchor links (rehype-autolink-headings), added via src/lib/mdx-plugins.ts */
+/* Heading anchor links (rehype-autolink-headings), added via app/lib/markdown-plugins.ts */
 .prose :where(h1, h2, h3, h4, h5, h6) {
   scroll-margin-top: 6rem;
 }
@@ -283,7 +283,7 @@ body {
   }
 
   /* Never print the full-screen image lightbox, even if left open */
-  .mdx-lightbox-overlay {
+  .image-lightbox-overlay {
     display: none !important;
   }
 
@@ -358,7 +358,7 @@ body {
   }
 }
 
-/* Popover open/close (ui/popover.tsx). Radix keeps the element mounted until the exit
+/* Popover open/close (components/ui/). Reka UI keeps the element mounted until the exit
    animation finishes, so a plain CSS animation keyed on data-state is enough. */
 @keyframes popover-in {
   from {
@@ -371,7 +371,7 @@ body {
   }
 }
 
-/* Image lightbox open/close (ImageLightbox.tsx), same data-state approach as the popover. */
+/* Image lightbox open/close (ImageLightbox.vue), same data-state approach as the popover. */
 @keyframes lightbox-in {
   from {
     opacity: 0;

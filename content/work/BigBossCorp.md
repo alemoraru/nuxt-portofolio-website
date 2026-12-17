@@ -1,0 +1,69 @@
+---
+company: Hypernova Labs
+title: Software Engineer
+start: Aug 2024
+end: Present
+description: Led a team of 5 building scalable microservices with Node.js and AWS.
+locations:
+  - Remote
+  - New York City (Hybrid)
+logoUrl: /work/eclipse.svg
+techStack:
+  - NextJS
+  - TypeScript
+  - GraphQL
+  - TailwindCSS
+  - Node.js
+  - AWS
+  - Redis
+---
+
+## Roles
+
+::work-timeline
+:::work-timeline-item{title="Lead Frontend Engineer" duration="02/2025 - Present" location="Remote / Hybrid (NYC)"}
+- Leading the frontend engineering team to build AI-driven real-time collaboration platforms.
+- Spearheaded migration to **GraphQL** APIs and optimized frontend data handling.
+- Established design system in **TailwindCSS** for unified UX across products.
+- Actively involved in product discovery and rapid prototyping with PMs and Designers.
+- Defined the frontend roadmap and technical standards, balancing new features with performance and accessibility work.
+- Coached engineers through design reviews, pairing sessions, and growth plans, and helped hire three new team members.
+- Introduced performance budgets and monitoring for **Core Web Vitals**, catching regressions before they reached production.
+:::
+
+:::work-timeline-item{title="Senior Software Engineer" duration="08/2024 - 01/2025" location="Remote"}
+- Developed new core features for the Hypernova App, enabling team presence and live document collaboration.
+- Implemented server-side rendering (SSR) strategies to improve TTFB and Core Web Vitals.
+- Introduced lightweight **micro-frontend** architecture for faster parallel development.
+- Built reusable real-time primitives (presence, cursors, and notifications) on top of WebSockets and **Redis** pub/sub.
+- Partnered with backend engineers on **Node.js** services and **AWS** deployments to keep latency low for global users.
+:::
+
+::
+
+## Key Projects
+
+- **NovaFlow**: Built the live-collaboration engine enabling shared cursors, live text editing, and instant notifications.
+- **AI Meeting Summarizer**: Delivered a feature that transcribes meetings and produces searchable summaries, action items, and follow-up reminders directly inside the app.
+- **Hypernova Design System**: Created a shared component library and design tokens in **TailwindCSS**, which cut duplicated UI work across teams and made new products faster to launch.
+- **Realtime Presence Service**: Built a Redis-backed service showing who is online and where they are working, scaling smoothly to thousands of concurrent users.
+
+## Skills Developed
+
+- Technical leadership and team mentoring
+- Real-time systems and collaborative editing
+- GraphQL API design and schema evolution
+- Web performance optimization and observability
+- Cross-functional product discovery
+
+## Tools Used
+
+- Figma
+- GitHub Actions
+- Datadog
+- Linear
+- Storybook
+
+## Personal Highlight
+
+Growing from an individual contributor into the lead of a five-person team within six months, while shipping the live-collaboration engine that became the company's flagship feature.
