@@ -48,13 +48,13 @@ const titleId = computed(() => `work-card-title-${props.slug}`)
         <!-- Company Logo -->
         <div v-if="logoUrl" class="mr-4 flex items-center">
           <!-- Decorative: the company name is in the title right next to it -->
-          <img
+          <NuxtPicture
             :src="logoUrl"
-            alt=""
             width="25"
             height="25"
+            sizes="xs:25px"
             loading="lazy"
-            class="rounded-sm h-[25px] w-auto"
+            :img-attrs="{ alt: '', class: 'rounded-sm h-[25px] w-auto' }"
           />
         </div>
         <component

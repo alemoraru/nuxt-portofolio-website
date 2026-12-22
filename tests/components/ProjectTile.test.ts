@@ -28,7 +28,8 @@ describe("ProjectTile", () => {
   it("renders the project image as decorative (the title already names it)", async () => {
     const { container } = await renderSuspended(ProjectTile, { props: { ...defaultProps } })
     const image = container.querySelector("img")
-    expect(image?.getAttribute("src")).toBe("/test-image.png")
+    // Served through the image optimizer, from the original file
+    expect(image?.getAttribute("src")).toContain("/test-image.png")
     expect(image?.getAttribute("alt")).toBe("")
   })
 

@@ -88,13 +88,17 @@ const remainingCount = computed(() => (props.techStack?.length ?? 0) - MAX_PROJE
       <!-- Image Container -->
       <div class="relative w-full h-48 overflow-hidden bg-gray-100 dark:bg-gray-900">
         <!-- Decorative: the title is right below, so naming the image would only repeat it -->
-        <img
+        <NuxtPicture
           :src="image"
-          alt=""
+          sizes="xs:100vw md:50vw xl:33vw"
           :loading="priority ? 'eager' : 'lazy'"
-          :fetchpriority="priority ? 'high' : undefined"
-          decoding="async"
-          class="absolute inset-0 h-full w-full object-cover"
+          :preload="priority ? { fetchPriority: 'high' } : false"
+          :img-attrs="{
+            alt: '',
+            decoding: 'async',
+            fetchpriority: priority ? 'high' : undefined,
+            class: 'absolute inset-0 h-full w-full object-cover',
+          }"
         />
       </div>
 

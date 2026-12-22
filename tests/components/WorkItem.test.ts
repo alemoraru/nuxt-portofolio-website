@@ -29,7 +29,8 @@ describe("WorkItem", () => {
   it("renders the company logo as decorative (the title already names the company)", async () => {
     const { container } = await renderSuspended(WorkItem, { props: { ...defaultProps } })
     const logo = container.querySelector("img")
-    expect(logo?.getAttribute("src")).toBe("/company-logo.png")
+    // Served through the image optimizer, from the original file
+    expect(logo?.getAttribute("src")).toContain("/company-logo.png")
     expect(logo?.getAttribute("alt")).toBe("")
   })
 
