@@ -48,7 +48,24 @@ export default defineNuxtConfig({
     "@vercel/analytics/nuxt",
     "@vercel/speed-insights/nuxt",
     "@nuxt/content",
+    "@nuxt/image",
   ],
+
+  // Optimized images (<NuxtPicture>): resized and re-encoded on demand, served as AVIF (then
+  // WebP) where the browser supports it. Locally that's done by the built-in IPX server
+  // (/_ipx/...); on Vercel, by Vercel's image optimization. An image's `sizes` are given per
+  // screen breakpoint, from that breakpoint up, like Tailwind's responsive classes (e.g.
+  // `xs:100vw md:50vw xl:33vw` is full width on phones, half from md, a third from xl).
+  image: {
+    format: ["avif", "webp"],
+    // Tailwind's breakpoints, plus `xs` for the smallest phones (the base size of a `sizes` list)
+    screens: { xs: 320, sm: 640, md: 768, lg: 1024, xl: 1280, "2xl": 1536 },
+    ipx: {
+      // All images are local assets that only change on deploy, so let browsers and CDNs cache
+      // each optimized variant for a long time (31 days).
+      maxAge: 2_678_400,
+    },
+  },
 
   // Blog posts, projects and work items: Markdown files in content/, with the collections
   // defined in content.config.ts. They're queried only on the server (see server/api/), so the

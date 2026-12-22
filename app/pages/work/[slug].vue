@@ -62,25 +62,25 @@ useJsonLd(jsonLd)
         rel="noopener noreferrer"
         class="flex items-center gap-4 hover:opacity-80 transition-opacity"
       >
-        <img
+        <NuxtPicture
           v-if="item.logoUrl"
           :src="item.logoUrl"
-          :alt="`${item.company} logo`"
           width="48"
           height="48"
-          class="rounded-xl object-contain"
+          sizes="xs:48px"
+          :img-attrs="{ alt: `${item.company} logo`, class: 'rounded-xl object-contain' }"
         />
         <h1 class="text-4xl font-bold">{{ item.company }}</h1>
         {{ " " }}<span class="sr-only">{{ NEW_TAB_HINT }}</span>
       </NuxtLink>
       <div v-else class="flex items-center gap-4">
-        <img
+        <NuxtPicture
           v-if="item.logoUrl"
           :src="item.logoUrl"
-          :alt="`${item.company} logo`"
           width="48"
           height="48"
-          class="rounded-xl object-contain"
+          sizes="xs:48px"
+          :img-attrs="{ alt: `${item.company} logo`, class: 'rounded-xl object-contain' }"
         />
         <h1 class="text-4xl font-bold">{{ item.company }}</h1>
       </div>

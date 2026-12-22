@@ -6,9 +6,9 @@ import FaExpand from "~icons/fa6-solid/expand"
  * Renders images in Markdown content with a card/shadow treatment, a hover-revealed expand
  * button, and a full-screen lightbox (with download) on click.
  *
- * Give an image its intrinsic size to reserve its space while it loads (no layout shift), with
- * MDC attributes after the image: `![Alt text](/path.png){width="1200" height="800"}`. Without
- * them it fills the content width.
+ * Images are optimized (resized, served as AVIF/WebP). Give an image its intrinsic size to also
+ * reserve its space while it loads (no layout shift), with MDC attributes after the image:
+ * `![Alt text](/path.png){width="1200" height="800"}`. Without them it fills the content width.
  */
 const props = defineProps<{
   src?: string
@@ -24,6 +24,9 @@ const container = useTemplateRef<HTMLDivElement>("container")
 const numericWidth = computed(() => Number(props.width) || undefined)
 const numericHeight = computed(() => Number(props.height) || undefined)
 const hasIntrinsicSize = computed(() => Boolean(numericWidth.value && numericHeight.value))
+
+const imageShadow =
+  "shadow-[0_0_18px_2px_rgba(0,0,0,0.15)] dark:shadow-[0_0_18px_2px_rgba(0,0,0,0.5)]"
 
 const expandLabel = computed(() => (props.alt ? `Expand image: ${props.alt}` : "Expand image"))
 
@@ -42,21 +45,23 @@ const handleClick = (event: MouseEvent) => {
     class="not-prose group relative my-6 w-fit max-w-full cursor-zoom-in p-4"
     @click="handleClick"
   >
-    <img
+    <!-- Optimized (resized, AVIF/WebP); with an intrinsic size it also loads without layout shift -->
+    <NuxtPicture
       :src="src"
-      :alt="alt ?? ''"
-      :title="title"
       :width="numericWidth"
       :height="numericHeight"
+      sizes="xs:100vw md:720px"
       loading="lazy"
-      decoding="async"
-      :class="
-        cn(
+      :img-attrs="{
+        alt: alt ?? '',
+        title,
+        decoding: 'async',
+        class: cn(
           'block h-auto max-w-full rounded-xl',
           hasIntrinsicSize ? 'w-auto' : 'w-full',
-          'shadow-[0_0_18px_2px_rgba(0,0,0,0.15)] dark:shadow-[0_0_18px_2px_rgba(0,0,0,0.5)]'
-        )
-      "
+          imageShadow
+        ),
+      }"
     />
 
     <ImageLightbox v-model:open="isOpen" :images="[{ src, alt: alt ?? '' }]">
