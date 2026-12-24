@@ -48,6 +48,7 @@ const jsonLd: WithContext<EmployeeRole> = {
   url: pageUrl,
 }
 useJsonLd(jsonLd)
+useOgImage(`/work/${slug}/opengraph-image`, "Work experience")
 </script>
 
 <template>

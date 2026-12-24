@@ -93,6 +93,7 @@ useListPageSeo(
   "Browse my portfolio of projects, side projects, and technical work.",
   currentPage
 )
+useOgImage("/projects/opengraph-image", "Projects")
 </script>
 
 <template>

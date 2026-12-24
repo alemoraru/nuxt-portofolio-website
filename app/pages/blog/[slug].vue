@@ -44,6 +44,7 @@ const jsonLd: WithContext<BlogPosting> = {
   "@type": "BlogPosting",
   headline: post.value.title,
   description: post.value.summary,
+  image: `${siteMetadata.siteUrl}/blog/${slug}/opengraph-image`,
   datePublished: new Date(post.value.date).toISOString(),
   url: shareUrl,
   ...(post.value.tags && post.value.tags.length > 0 && { keywords: post.value.tags.join(", ") }),
@@ -59,6 +60,7 @@ const jsonLd: WithContext<BlogPosting> = {
   },
 }
 useJsonLd(jsonLd)
+useOgImage(`/blog/${slug}/opengraph-image`, "Blog post")
 </script>
 
 <template>

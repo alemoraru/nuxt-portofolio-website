@@ -69,6 +69,7 @@ useJsonLd(jsonLd)
 
 const externalLinkClasses =
   "group flex items-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 px-3 py-1 rounded-full text-sm transition"
+useOgImage(`/projects/${slug}/opengraph-image`, "Project")
 </script>
 
 <template>
