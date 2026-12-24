@@ -90,6 +90,7 @@ useListPageSeo(
   "Read my latest blog posts about software development, technology, and more.",
   currentPage
 )
+useOgImage("/blog/opengraph-image", "Blog")
 </script>
 
 <template>

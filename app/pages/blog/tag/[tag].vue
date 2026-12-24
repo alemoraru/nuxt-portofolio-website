@@ -42,6 +42,7 @@ useSeoMeta({
   ogUrl: canonical,
 })
 useHead({ link: [{ rel: "canonical", key: "canonical", href: canonical }] })
+useOgImage(`/blog/tag/${encodeURIComponent(decodedTag.value)}/opengraph-image`, "Blog tag")
 </script>
 
 <template>

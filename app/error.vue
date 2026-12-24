@@ -32,7 +32,9 @@ onMounted(() => {
   line.value = funLines[Math.floor(Math.random() * funLines.length)]
 })
 
-useSeoMeta({ robots: "noindex" })
+// The layout applies the site-wide defaults (including `robots: index, follow`) after this
+// page, so give its `noindex` priority over them.
+useSeoMeta({ robots: "noindex" }, { tagPriority: "high" })
 </script>
 
 <template>

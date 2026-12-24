@@ -1,4 +1,6 @@
+import { fileURLToPath } from "node:url"
 import tailwindcss from "@tailwindcss/vite"
+import Icons from "unplugin-icons/rollup"
 import { markdownRehypePlugins } from "./app/lib/markdown-plugins"
 
 const isDev = process.env.NODE_ENV === "development"
@@ -125,12 +127,39 @@ export default defineNuxtConfig({
 
   nitro: {
     replace: siteUrlDefine,
+    // Server code shares app/data/content.ts, which imports its icons as components.
+    rollupConfig: {
+      plugins: [Icons({ scale: 1, compiler: "vue3" })],
+    },
+    // The generated text files only change when content does, i.e. on deploy, so they're
+    // rendered once at build time. Pages stay server-rendered on request: the listing pages
+    // read their page/sort/filter state from the URL's query string.
+    prerender: {
+      routes: ["/sitemap.xml", "/robots.txt", "/rss.xml", "/llms.txt"],
+    },
+    // The PNG encoder and the font (Inter) for the Open Graph images (see
+    // server/utils/og-image.ts), bundled with the server so it can load them at runtime as
+    // `assets:resvg` and `assets:inter`.
+    serverAssets: [
+      {
+        baseName: "resvg",
+        dir: fileURLToPath(new URL("./node_modules/@resvg/resvg-wasm", import.meta.url)),
+        pattern: "*.wasm",
+      },
+      {
+        baseName: "inter",
+        dir: fileURLToPath(new URL("./node_modules/@fontsource/inter/files", import.meta.url)),
+        pattern: "inter-latin-{400,500,600,800}-normal.woff",
+      },
+    ],
     typescript: {
       tsConfig: {
         compilerOptions: {
           // Server routes share app/lib/* with the browser code, whose browser-only helpers
           // (e.g. `prefersReducedMotion`) check for `window` before using it.
           lib: ["esnext", "dom"],
+          // Types for the `~icons/<collection>/<icon>` component imports in app/data/content.ts.
+          types: ["unplugin-icons/types/vue"],
         },
       },
     },

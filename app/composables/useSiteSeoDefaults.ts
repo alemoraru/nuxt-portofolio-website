@@ -6,7 +6,8 @@ import { siteMetadata } from "@/data/metadata"
  * canonical and Open Graph fields with their own `useSeoMeta`/`useHead` calls.
  */
 export function useSiteSeoDefaults() {
-  const ogImage = siteMetadata.ogImage
+  // A custom Open Graph image, if one is configured; otherwise the generated one is used.
+  const customOgImage = siteMetadata.ogImage
     ? new URL(siteMetadata.ogImage, siteMetadata.siteUrl).toString()
     : undefined
 
@@ -55,13 +56,20 @@ export function useSiteSeoDefaults() {
     ogDescription: siteMetadata.description,
     ogUrl: siteMetadata.siteUrl,
     ogSiteName: siteMetadata.title,
-    ...(ogImage && {
-      ogImage: { url: ogImage, width: 1200, height: 630, alt: siteMetadata.title },
-    }),
+    // The home page's image, which every page without one of its own (e.g. the 404 page) uses
+    ogImage: customOgImage
+      ? { url: customOgImage, width: 1200, height: 630, alt: siteMetadata.title }
+      : {
+          url: `${siteMetadata.siteUrl}/opengraph-image`,
+          type: "image/png",
+          width: 1200,
+          height: 630,
+          alt: "Portfolio",
+        },
     twitterCard: "summary_large_image",
     twitterTitle: siteMetadata.title,
     twitterDescription: siteMetadata.description,
     twitterCreator: siteMetadata.social.twitter,
-    ...(ogImage && { twitterImage: ogImage }),
+    ...(customOgImage && { twitterImage: customOgImage }),
   })
 }

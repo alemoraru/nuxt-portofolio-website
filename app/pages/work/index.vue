@@ -91,6 +91,7 @@ useListPageSeo(
   "Explore my professional work experience and career journey.",
   currentPage
 )
+useOgImage("/work/opengraph-image", "Work Experience")
 </script>
 
 <template>
